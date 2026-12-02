@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediTrack - Login &amp; Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1 class="logo">MediTrack</h1>
+
+    
+    <input type="radio" name="tab" id="t-login" checked>
+    <input type="radio" name="tab" id="t-reg">
+    <div class="tabs">
+      <label for="t-login">Login</label>
+      <label for="t-reg">Register</label>
+    </div>
+
+
+    <form id="login-form" action="/login" method="post">
+      <label for="l-user">Username</label>
+      <input id="l-user" name="username" autocomplete="username" required>
+
+      <label for="l-pass">Password</label>
+      <input id="l-pass" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Log in</button>
+    </form>
+
+    
+    <form id="register-form" action="/register" method="post">
+      <p class="q">I am a</p>
+      <input type="radio" name="role" id="role-patient" value="patient" checked>
+      <input type="radio" name="role" id="role-hospital" value="hospital">
+      <input type="radio" name="role" id="role-admin" value="admin">
+      <div class="roles">
+        <label for="role-patient">Patient</label>
+        <label for="role-hospital">Doctor / Hospital</label>
+        <label for="role-admin">Admin</label>
+      </div>
+
+      <label for="r-name">Full name</label>
+      <input id="r-name" name="name" autocomplete="name" required>
+
+      <label for="r-user">Username</label>
+      <input id="r-user" name="username" autocomplete="username" minlength="3" required>
+
+      <label for="r-pass">Password</label>
+      <input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="6" required>
+
+      <label for="r-pass2">Confirm password</label>
+      <input id="r-pass2" name="confirm_password" type="password" autocomplete="new-password" minlength="6" required>
+
+      
+      <div class="extra for-patient">
+        <label for="r-aadhaar">Aadhaar number</label>
+        <input id="r-aadhaar" name="aadhaar" inputmode="numeric" maxlength="14" placeholder="12 digits" autocomplete="off">
+        <label class="check"><input type="checkbox" name="consent"> I agree to use my Aadhaar number to link my medical history.</label>
+      </div>
+
+      
+      <div class="extra for-hospital">
+        <label for="r-hosp">Hospital name</label>
+        <input id="r-hosp" name="hospital_name">
+        <label for="r-reg">Registration number</label>
+        <input id="r-reg" name="reg_no">
+      </div>
+
+      
+      <div class="extra for-admin">
+        <label for="r-code">Admin access code</label>
+        <input id="r-code" name="admin_code" type="password" autocomplete="off">
+      </div>
+
+      <button type="submit">Create account</button>
+    </form>
+
+    
+  </div>
+</body>
+</html>

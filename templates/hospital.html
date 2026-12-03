@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard | MediTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hospital.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>✚ MediTrack</h2>
+
+        <a class="active" href="/hospital">▦ Dashboard</a>
+        <a href="#history">♙ Patient History</a>
+        <a href="#appointments">▣ Appointments</a>
+        <a href="#patients">▤ Patient Records</a>
+        <a href="#prescriptions">✚ Prescriptions</a>
+        <a href="/logout">↪ Logout</a>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <div>
+                <h1>Welcome, {{ name }}</h1>
+                <p>Hospital Dashboard</p>
+            </div>
+            <span class="hospital-tag">Hospital Portal</span>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>♙</span>
+                <div>
+                    <p>Total Patients</p>
+                    <h2>{{ patients|length }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>▣</span>
+                <div>
+                    <p>Today's Appointments</p>
+                    <h2>{{ appointments|length }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>▤</span>
+                <div>
+                    <p>Medical Records</p>
+                    <h2>892</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>✚</span>
+                <div>
+                    <p>Prescriptions Issued</p>
+                    <h2>760</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel" id="history">
+
+            <h2>⌕ Search Patient Medical History</h2>
+
+            <div class="search-options">
+                <label>
+                    <input type="radio" name="searchType"
+                           value="patient" checked>
+                    Patient ID
+                </label>
+
+                <label>
+                    <input type="radio" name="searchType"
+                           value="aadhaar">
+                    Aadhaar Number
+                </label>
+            </div>
+
+            <div class="search-box">
+                <input id="searchInput"
+                       placeholder="Enter Patient ID">
+
+                <button onclick="searchPatient()">Search</button>
+            </div>
+
+            <div id="patientResult"></div>
+
+            <p class="privacy-note">
+                Aadhaar lookup requires an authorized verification
+                provider and patient consent. Do not enter real Aadhaar
+                numbers in this demo.
+            </p>
+
+        </section>
+
+        <section class="panel" id="patients">
+
+            <div class="section-heading">
+                <h2>Recent Patients</h2>
+                <span>Patient Records</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Blood Group</th>
+                        <th>Last Visit</th>
+                    </tr>
+
+                    {% for p in patients %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.age }}</td>
+                        <td>{{ p.blood }}</td>
+                        <td>{{ p.last_visit }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel" id="appointments">
+
+            <h2>Upcoming Appointments</h2>
+
+            <table>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Doctor</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for a in appointments %}
+                <tr>
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.doctor }}</td>
+                    <td>{{ a.time }}</td>
+                    <td><span class="status">{{ a.status }}</span></td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/hospital.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | MediTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>✚ MediTrack</h2>
+
+        <a class="active" href="/admin">▦ Dashboard</a>
+        <a href="#hospitals">⌂ Hospitals</a>
+        <a href="#users">♙ Users</a>
+        <a href="#approvals">✓ Approval Requests</a>
+        <a href="/logout">↪ Logout</a>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <div>
+                <h1>Welcome, {{ name }}</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <span class="tag">Administrator</span>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>⌂</span>
+                <div>
+                    <p>Total Hospitals</p>
+                    <h2>12</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>♙</span>
+                <div>
+                    <p>Total Users</p>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>◷</span>
+                <div>
+                    <p>Pending Approvals</p>
+                    <h2>{{ hospitals|length }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>✓</span>
+                <div>
+                    <p>Active Hospitals</p>
+                    <h2>10</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel" id="approvals">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Hospital Approval Requests</h2>
+                    <p>Review hospital registration requests.</p>
+                </div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Hospital Name</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for h in hospitals %}
+                <tr>
+                    <td>{{ h.name }}</td>
+                    <td>{{ h.location }}</td>
+                    <td>
+                        <span class="pending">{{ h.status }}</span>
+                    </td>
+                    <td>
+                        <button class="view-btn"
+                                onclick="alert('Approval workflow needs to be connected to the backend.')">
+                            View
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+        <section class="panel" id="hospitals">
+
+            <h2>Hospital Management</h2>
+
+            <div class="hospital-info">
+                <span class="hospital-icon">⌂</span>
+                <div>
+                    <h3>Registered Hospitals</h3>
+                    <p>Manage hospital accounts and registration details.</p>
+                </div>
+            </div>
+
+            <div class="hospital-info">
+                <span class="hospital-icon">✓</span>
+                <div>
+                    <h3>Hospital Verification</h3>
+                    <p>Review submitted hospital information before approval.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel" id="users">
+
+            <h2>User Management</h2>
+
+            <table>
+                <tr>
+                    <th>User Name</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                </tr>
+
+                <tr>
+                    <td>Dr. Mehta</td>
+                    <td>Doctor</td>
+                    <td><span class="approved">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>Priya Sharma</td>
+                    <td>Patient</td>
+                    <td><span class="approved">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>City Care Hospital</td>
+                    <td>Hospital</td>
+                    <td><span class="approved">Active</span></td>
+                </tr>
+
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediTrack Login</title>
+    <link rel="stylesheet"
+          href="login.css">
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="logo">✚ MediTrack</div>
+
+    <h2>Welcome Back</h2>
+    <p>Login to your healthcare dashboard</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p class="footer">
+        MediTrack | Healthcare Management System
+    </p>
+
+</div>
+
+</body>
+</html>

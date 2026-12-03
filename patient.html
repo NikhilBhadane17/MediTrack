@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard | MediTrack</title>
+     <link rel="stylesheet" href="patient.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>✚ MediTrack</h2>
+
+        <a class="active" href="/patient">▦ Dashboard</a>
+        <a href="#appointments">▣ My Appointments</a>
+        <a href="#history">▤ Medical History</a>
+        <a href="#prescriptions">✚ Prescriptions</a>
+        <a href="#profile">♙ My Profile</a>
+        <a href="/logout">↪ Logout</a>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <div>
+                <h1>Welcome, {{ name }}</h1>
+                <p>Here is your health overview.</p>
+            </div>
+            <span class="tag">Patient Portal</span>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Your Health, Our Priority</h2>
+                <p>Manage your healthcare information in one place.</p>
+            </div>
+            <span class="welcome-icon">✚</span>
+        </section>
+
+        <section class="profile-section" id="profile">
+
+            <div class="profile-card">
+                <div class="avatar">PS</div>
+                <h2>{{ patient.name }}</h2>
+                <p>Patient ID: {{ patient.id }}</p>
+
+                <div class="profile-details">
+                    <p><b>Age:</b> {{ patient.age }}</p>
+                    <p><b>Gender:</b> {{ patient.gender }}</p>
+                    <p><b>Blood Group:</b> {{ patient.blood }}</p>
+                    <p><b>Contact:</b> {{ patient.phone }}</p>
+                </div>
+            </div>
+
+            <div class="appointment-card" id="appointments">
+                <h2>Upcoming Appointments</h2>
+
+                <table>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+
+                    {% for a in appointments %}
+                    <tr>
+                        <td>{{ a.doctor }}</td>
+                        <td>{{ a.time }}</td>
+                        <td><span class="status">{{ a.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+        </section>
+
+        <section class="bottom-section">
+
+            <div class="panel" id="history">
+                <h2>Medical History</h2>
+
+                <div class="history-item">
+                    <span>●</span>
+                    <div>
+                        <h4>General Checkup</h4>
+                        <p>22 April 2025</p>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <span>●</span>
+                    <div>
+                        <h4>Regular Consultation</h4>
+                        <p>10 January 2025</p>
+                    </div>
+                </div>
+
+                <div class="history-item">
+                    <span>●</span>
+                    <div>
+                        <h4>Allergy Checkup</h4>
+                        <p>05 August 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="prescriptions">
+                <h2>Recent Prescriptions</h2>
+
+                <div class="prescription">
+                    <span>✚</span>
+                    <div>
+                        <h4>Paracetamol - 500mg</h4>
+                        <p>Prescription record</p>
+                    </div>
+                </div>
+
+                <div class="prescription">
+                    <span>✚</span>
+                    <div>
+                        <h4>Amoxicillin - 500mg</h4>
+                        <p>Prescription record</p>
+                    </div>
+                </div>
+
+                <div class="prescription">
+                    <span>✚</span>
+                    <div>
+                        <h4>Cetirizine - 10mg</h4>
+                        <p>Prescription record</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
